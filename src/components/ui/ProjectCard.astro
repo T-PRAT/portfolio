@@ -11,13 +11,13 @@ const gallery = images.length > 1
 const fullImages = await Promise.all(images.map(image => getImage({ src: image.src, format: 'webp' })))
 const control = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center h-9 w-9 rounded-full bg-white/85 dark:bg-neutral-900/85 text-neutral-800 dark:text-neutral-100 shadow-sm backdrop-blur transition-opacity duration-300 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 disabled:!opacity-0 disabled:pointer-events-none'
 ---
-<article id={project.slug} class:list={["project-card group flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden bg-white dark:bg-neutral-900/30", images.length > 0 && "lg:grid lg:grid-cols-[44%_1fr]"]}>
+<article id={project.slug} class:list={["project-card group flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden bg-white dark:bg-neutral-900/30 transition-colors duration-300 hover:border-neutral-400 dark:hover:border-neutral-600", images.length > 0 && "lg:grid lg:grid-cols-[44%_1fr]"]}>
   <p class="eyebrow px-6 py-3 border-b border-neutral-200 dark:border-neutral-800 lg:col-span-2">{label} · {project.period}</p>
   {images.length > 0 && <div class="relative w-full aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200 dark:border-b-0 lg:w-auto lg:self-start lg:ml-7 lg:my-7 lg:rounded-lg lg:border lg:dark:border-0 lg:dark:rounded-b-none" data-gallery={gallery ? '' : undefined} role={gallery ? 'region' : undefined} aria-roledescription={gallery ? 'carrousel' : undefined} aria-label={gallery ? `Captures de ${project.title}` : undefined}>
     <div class="flex h-full overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-gallery-track>
-      {images.map((image, i) => <div class="relative h-full w-full shrink-0 snap-start" role={gallery ? 'group' : undefined} aria-roledescription={gallery ? 'capture' : undefined} aria-label={gallery ? `${i + 1} sur ${images.length}` : undefined}>
+      {images.map((image, i) => <div class="relative h-full w-full shrink-0 snap-start overflow-hidden" role={gallery ? 'group' : undefined} aria-roledescription={gallery ? 'capture' : undefined} aria-label={gallery ? `${i + 1} sur ${images.length}` : undefined}>
         <a href={fullImages[i].src} data-lightbox={project.slug} data-caption={image.alt} aria-label={`Agrandir la capture : ${image.alt}`} class="block h-full w-full cursor-zoom-in">
-          <Picture src={image.src} alt={image.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, image.src.width]} sizes="(min-width: 1024px) 340px, (min-width: 768px) 92vw, 100vw" loading="lazy" class="w-full h-full object-cover object-top" />
+          <Picture src={image.src} alt={image.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, image.src.width]} sizes="(min-width: 1024px) 340px, (min-width: 768px) 92vw, 100vw" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
         </a>
       </div>)}
     </div>
@@ -52,9 +52,9 @@ const control = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center 
     {project.highlights && <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-400">{project.highlights.map(h => <li class="flex gap-2"><span class="text-accent-600 dark:text-accent-400" aria-hidden="true">↳</span><span>{h}</span></li>)}</ul>}
     {project.note && <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed mt-4">{project.note}</p>}
     {(project.url || project.github || project.caseUrl) && <div class="flex flex-wrap gap-x-5 gap-y-3 mt-auto pt-5 border-t border-neutral-200 dark:border-neutral-800 [&:not(:first-child)]:mt-6">
-      {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-link" aria-label={`Voir le site de ${project.title} (nouvel onglet)`}>Voir le projet <span aria-hidden="true">↗</span></a>}
-      {project.caseUrl && <a href={project.caseUrl} class="text-link">{project.caseLabel ?? 'Mon rôle dans le projet'} <span aria-hidden="true">→</span></a>}
-      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" class="text-link" aria-label={`Code source de ${project.title} sur GitHub (nouvel onglet)`}>Code source <span aria-hidden="true">↗</span></a>}
+      {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-link" aria-label={`Voir le site de ${project.title} (nouvel onglet)`}>Voir le projet <span class="arrow arrow-out" aria-hidden="true">↗</span></a>}
+      {project.caseUrl && <a href={project.caseUrl} class="text-link">{project.caseLabel ?? 'Mon rôle dans le projet'} <span class="arrow" aria-hidden="true">→</span></a>}
+      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" class="text-link" aria-label={`Code source de ${project.title} sur GitHub (nouvel onglet)`}>Code source <span class="arrow arrow-out" aria-hidden="true">↗</span></a>}
     </div>}
   </div>
 </article>

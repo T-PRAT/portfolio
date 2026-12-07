@@ -38,13 +38,12 @@ const link = (id: string) => `${home ? '' : '/'}#${id}`
       ></div>
     ))}
   </div>
-  <div class="relative flex justify-between px-4 pt-1">
+  <div class="relative flex justify-between px-3.5">
     {sections.map((section) => (
       <a
         href={link(section.id)}
         data-nav-section={section.id}
-        class="mobile-link text-neutral-400 dark:text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors duration-200"
-        style="font-size: 9px; letter-spacing: 0.05em;"
+        class="mobile-link px-0.5 pt-2.5 pb-2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors duration-200"
       >
         {section.label}
       </a>
@@ -100,4 +99,6 @@ const link = (id: string) => `${home ? '' : '/'}#${id}`
   .mini-nav-link { transition: color .2s; }
   .mini-nav-link[aria-current], .mobile-link.is-active { color: var(--accent-text); }
   #scroll-bar-fill-mobile { transition: width .15s linear; }
+  /* Libellés du menu mobile : 11 px, un peu moins sur les écrans de moins de 380 px pour tenir sur une ligne */
+  .mobile-link { font-size: clamp(10px, 2.9vw, 11px); line-height: 14px; letter-spacing: .03em; }
 </style>
