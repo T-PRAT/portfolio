@@ -6,6 +6,9 @@ import spinnnAccueilImage from "../assets/projects/spinnn-accueil.webp";
 import spinnnGuideImage from "../assets/projects/spinnn-guide.webp";
 import spinnnImage from "../assets/projects/spinnn.webp";
 import mytrailplanImage from "../assets/projects/mytrailplan.webp";
+import neouComparaisonImage from "../assets/projects/neou-comparaison.webp";
+import neouSecteurImage from "../assets/projects/neou-secteur.webp";
+import fermeMontBlancSchemaImage from "../assets/projects/ferme-mont-blanc-schema.webp";
 
 export interface Project {
 	slug: string;
@@ -100,6 +103,28 @@ export const projects: Project[] = [
 			"Libellés, seuils et couleurs modifiables par l'association, sans intervention de ma part",
 		],
 		tags: ["Google Apps Script", "Google Sheets", "HelloAsso", "Webhook"],
+		// Schéma dessiné pour le site (pas une capture) : aucune donnée de l'association
+		images: [{ src: fermeMontBlancSchemaImage, alt: "Schéma : les réservations HelloAsso et celles saisies à la main arrivent dans un même Google Sheet, regroupées par semaine, ferme et créneau" }],
+	},
+	{
+		slug: "neou",
+		title: "Néou",
+		kind: "perso",
+		period: "2026",
+		description:
+			"Préparer une sortie de ski de randonnée : où fait-il beau ce week-end, ce secteur vaut-il le coup, par quelle trace passer. Météo, enneigement, risque d'avalanche et itinéraires réunis sur une même carte.",
+		highlights: [
+			"Météo heure par heure des 26 secteurs des Pyrénées, comparée d'un coup d'œil sur dix jours",
+			"Bulletins d'avalanche français et espagnols, mis à jour automatiquement plusieurs fois par jour",
+			"Enneigement, pentes et risque calculés à partir du relief, directement dans le navigateur",
+		],
+		tags: ["React 19", "TypeScript", "MapLibre GL", "Tailwind CSS", "Cloudflare Workers"],
+		url: "https://neou.ski",
+		note: "En bêta, Pyrénées seulement pour l'instant.",
+		images: [
+			{ src: neouComparaisonImage, alt: "Carte des Pyrénées et tableau comparant la météo, la neige et le risque d'avalanche des secteurs sur Néou" },
+			{ src: neouSecteurImage, alt: "Fiche du secteur Haute-Bigorre sur Néou : météo heure par heure et itinéraires de ski de randonnée sur la carte" },
+		],
 	},
 	{
 		slug: "spinnn",
@@ -228,5 +253,10 @@ export const profile = {
 	formspree: "https://formspree.io/f/mrpgoeeq",
 	linkedin: "https://www.linkedin.com/in/titouan-prat-3672a9220/",
 	github: "https://github.com/T-PRAT",
-	bio: "Développeur web basé à Toulouse, je crée et fais évoluer des applications pour des clients et pour mes propres usages. J'ai appris les fondamentaux de la programmation à l'École 42 Lyon, puis suivi la formation fullstack de la 3W Academy en alternance, au sein de l'équipe de développement de Profil Public. J'ai ensuite poursuivi avec des missions freelance régulières. Aujourd'hui, je m'appuie sur des agents IA pour l'implémentation et me concentre sur le besoin, les choix de réalisation et la validation du résultat. Côté projets personnels : Spinnn pour le vélo indoor et MyTrailPlan pour le trail. En dehors du travail : trail, ski-alpinisme et longues traversées en montagne.",
+	// Un paragraphe par entrée, le premier est mis en avant dans « Qui suis-je ? »
+	bio: [
+		"Développeur web basé à Toulouse, je crée et fais évoluer des applications pour des clients et pour mes propres usages.",
+		"J'ai appris les fondamentaux de la programmation à l'École 42 Lyon, puis suivi la formation fullstack de la 3W Academy en alternance, au sein de l'équipe de développement de Profil Public. J'ai ensuite poursuivi avec des missions freelance régulières. Aujourd'hui, je m'appuie sur des agents IA pour l'implémentation et me concentre sur le besoin, les choix de réalisation et la validation du résultat.",
+		"Côté projets personnels : Spinnn pour le vélo indoor, MyTrailPlan pour le trail et Néou pour le ski de randonnée. En dehors du travail : trail, ski-alpinisme et longues traversées en montagne.",
+	],
 };

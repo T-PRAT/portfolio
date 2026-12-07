@@ -84,9 +84,14 @@ const structuredData = {
       if (theme === 'dark' || (!theme && prefersDark)) {
         document.documentElement.classList.add('dark')
       }
+      // Autorise le masquage des blocs [data-reveal] (voir global.css) ; annulé si le script d'apparition ne se charge pas
+      document.documentElement.classList.add('js')
+      setTimeout(function () {
+        if (!document.documentElement.dataset.revealReady) document.documentElement.classList.remove('js')
+      }, 4000)
     </script>
   </head>
-  <body class="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors duration-300">
+  <body class="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-neutral-900 focus:p-4">Aller au contenu</a>
     <ScrollNav />
     <main id="main" class={home ? '' : 'pt-20 lg:pt-12'}>
@@ -99,5 +104,32 @@ const structuredData = {
       </div>
     </footer>}
     <Lightbox />
+    <script>
+      // Apparition au défilement : affiche chaque bloc [data-reveal] à son entrée dans l'écran (styles dans global.css)
+      const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+      const reveal = (block: HTMLElement) => {
+        block.classList.add('is-visible')
+        // Une fois l'animation finie, le bloc retrouve ses propres transitions (survol, etc.)
+        setTimeout(() => {
+          block.removeAttribute('data-reveal')
+          block.classList.remove('is-visible')
+        }, 2000)
+      }
+      if ('IntersectionObserver' in window) {
+        // La zone observée s'étend très haut au-dessus de l'écran : un bloc déjà dépassé
+        // (arrivée par une ancre, saut en bas de page) est affiché lui aussi, sans rester masqué.
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue
+            observer.unobserve(entry.target)
+            reveal(entry.target as HTMLElement)
+          }
+        }, { rootMargin: '100000px 0px -8% 0px', threshold: 0.1 })
+        blocks.forEach(block => observer.observe(block))
+      } else {
+        blocks.forEach(block => block.removeAttribute('data-reveal'))
+      }
+      document.documentElement.dataset.revealReady = 'true'
+    </script>
   </body>
 </html>

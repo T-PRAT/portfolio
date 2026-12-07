@@ -10,11 +10,13 @@ const timelines = [
 <section id="about" class="page-shell pb-16 md:pb-24">
   <SectionHeading label="À propos" title="Qui suis-je ?" />
   <div class="grid gap-12 md:grid-cols-[1.4fr_1fr]">
-    <div><p class="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-      {profile.bio}
-    </p>
-    <a href="/cv/" class="button-secondary mt-6">Consulter mon CV <span aria-hidden="true">→</span></a></div>
-    <div class="space-y-10">
+    <div data-reveal>
+      <div class="space-y-4 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
+        {profile.bio.map((paragraph, i) => <p class={i === 0 ? 'text-neutral-900 dark:text-neutral-100' : undefined}>{paragraph}</p>)}
+      </div>
+      <a href="/cv/" class="button-secondary mt-7">Consulter mon CV <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="space-y-10" data-reveal style="--i:1">
       {timelines.map(t => (
         <div>
           <p class="text-xs font-semibold tracking-widest uppercase text-neutral-500 dark:text-neutral-400 mb-4">

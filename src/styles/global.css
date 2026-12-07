@@ -36,7 +36,7 @@
   }
 
   body {
-    @apply bg-white text-neutral-900 transition-colors duration-300;
+    @apply bg-white text-neutral-900;
   }
 
   .dark body {
@@ -48,13 +48,13 @@
   .page-shell { @apply max-w-5xl mx-auto px-6 md:px-12 lg:px-24; }
   .section-space { @apply py-12 md:py-20; }
   .eyebrow { @apply text-xs font-semibold tracking-widest uppercase text-neutral-600 dark:text-neutral-400; }
-  .button-primary { @apply inline-flex items-center justify-center gap-3 px-5 py-3 rounded-lg bg-accent-400 text-neutral-950 text-sm font-medium hover:bg-accent-500 transition-colors; }
-  .button-secondary { @apply inline-flex items-center justify-center gap-3 px-5 py-3 rounded-lg border border-neutral-300 dark:border-neutral-700 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors; }
+  .button-primary { @apply inline-flex items-center justify-center gap-3 px-5 py-3 rounded-lg bg-accent-400 text-neutral-950 text-sm font-medium hover:bg-accent-500 transition duration-200 active:scale-[.97]; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-3 px-5 py-3 rounded-lg border border-neutral-300 dark:border-neutral-700 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800 transition duration-200 active:scale-[.97]; }
   .text-link { @apply inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline; color: var(--link-color); }
 }
 
 :focus-visible { outline: 2px solid var(--link-color); outline-offset: 5px; }
-.status-dot { background: #aad94c; }
+.status-dot { position: relative; background: #aad94c; }
 .step-number { color: var(--number-color); }
 .tool-tag { color: var(--accent-text); }
 #contact-status[data-state='pending'] { color: var(--info-color); }
@@ -72,7 +72,74 @@
 /* Pas de défilement de la page derrière une capture agrandie */
 html:has(dialog[open]) { overflow: hidden; }
 
+/* ---------- Animations ----------
+   Toutes sont coupées par la règle « prefers-reduced-motion » en bas de fichier. */
+
+/* Arrivée sur l'accueil : les éléments marqués .rise apparaissent l'un après l'autre (--i = rang) */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.rise { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 85ms + 100ms); }
+
+/* Apparition au défilement : un bloc [data-reveal] reste masqué jusqu'à son entrée dans l'écran
+   (script en bas de BaseLayout). Sans JavaScript, pas de classe .js sur <html> : tout est visible.
+   --i décale les blocs d'une même rangée. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Trait au-dessus d'une étape : il se trace de gauche à droite à l'apparition */
+.step-line { position: relative; }
+.step-line::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; transform-origin: left; @apply bg-neutral-200 dark:bg-neutral-800; }
+.js .step-line[data-reveal]::before { transform: scaleX(0); transition: transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.js .step-line[data-reveal].is-visible::before { transform: scaleX(1); }
+
+/* Flèches des liens et des boutons : .arrow avance (→), .arrow-out part en diagonale (↗) */
+.arrow { display: inline-block; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+a:hover > .arrow, a:focus-visible > .arrow, button:hover > .arrow, .project-card:hover .arrow { transform: translateX(3px); }
+a:hover > .arrow-out, a:focus-visible > .arrow-out, .project-card:hover .arrow-out { transform: translate(2px, -2px); }
+
+/* Pastille « Disponible » : une onde part de la pastille toutes les deux secondes */
+.status-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping 2.2s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ping {
+  0% { transform: scale(1); opacity: .6; }
+  70%, 100% { transform: scale(3.4); opacity: 0; }
+}
+
+/* Relief en hachures derrière l'accueil, dessiné et animé sur un canvas (src/lib/relief-canvas.ts, traits calculés par src/lib/relief.ts).
+   Estompé vers le bas (.relief) et vers le texte (.relief-fade). */
+.relief { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.relief-fade { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 82%); mask-image: linear-gradient(90deg, transparent 22%, #000 82%); }
+/* Couleur et opacité des traits, lues par le script */
+.relief-canvas { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(23 23 23); --relief-alpha: .2; opacity: 0; transform: scale(1.035); transition: opacity 2.6s cubic-bezier(.2, .7, .2, 1), transform 2.6s cubic-bezier(.2, .7, .2, 1); }
+.dark .relief-canvas { color: rgb(230 228 220); --relief-alpha: .24; }
+/* Le relief arrive en se posant : il apparaît légèrement agrandi, puis se met en place */
+.relief-canvas.is-ready { opacity: 1; transform: none; }
+/* Le relief s'approche à peine, puis recule, comme un plan qui avance très doucement.
+   La lumière qui le traverse et la réaction des traits à la souris sont dans le script. */
+.relief-drift { position: absolute; inset: 0; transform-origin: 85% 45%; will-change: transform; animation: relief-drift 34s ease-in-out infinite alternate; }
+@keyframes relief-drift { to { transform: scale(1.045) translate(-.6%, .5%); } }
+/* Sur petit écran le relief passe derrière le texte : il est atténué */
+@media (max-width: 767px) {
+  .relief { opacity: .55; }
+}
+
+/* Fondu entre deux pages et au changement de thème, dans les navigateurs qui le permettent */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .js .step-line[data-reveal]::before { transform: none; }
+}
+
+/* À l'impression, rien ne doit rester masqué */
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }

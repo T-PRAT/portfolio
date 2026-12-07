@@ -9,7 +9,7 @@ const inputClass =
 <section id="contact" class="page-shell section-space border-t border-neutral-200 dark:border-neutral-800">
   <SectionHeading label="Contact" title="Travaillons ensemble" />
   <div class="grid gap-12 md:grid-cols-[1fr_1.2fr]">
-    <div>
+    <div data-reveal>
       <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8 leading-relaxed">
         Une application à créer, un produit à faire évoluer ? Décrivez votre besoin et vos délais, même si le périmètre reste à préciser. Je réponds sous 48 h.
       </p>
@@ -31,7 +31,7 @@ const inputClass =
           rel="noopener noreferrer"
           class="text-sm font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
         >
-          LinkedIn →
+          LinkedIn <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a
           href={profile.github}
@@ -40,12 +40,12 @@ const inputClass =
           rel="noopener noreferrer"
           class="text-sm font-medium text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
         >
-          GitHub →
+          GitHub <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <form id="contact-form" action={profile.formspree} method="POST" class="flex flex-col gap-3" novalidate>
+    <form id="contact-form" action={profile.formspree} method="POST" class="flex flex-col gap-3" novalidate data-reveal style="--i:1">
       <div class="grid gap-3 sm:grid-cols-2">
         <label class="flex flex-col gap-1.5">
           <span class="eyebrow">Nom</span>
